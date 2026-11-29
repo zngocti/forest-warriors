@@ -1,7 +1,7 @@
 fileFormatVersion: 2
 guid: c6da3a7e4a89c784da4e7992264d1ddc
 timeCreated: 1547610117
-licenseType: Store
+licenseType: Free
 MonoImporter:
   serializedVersion: 2
   defaultReferences: []
@@ -10,10 +10,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 135722
-  packageName: Modular Animal Knight Polyart
-  packageVersion: 1.4
-  assetPath: Assets/ModularAnimalKnightsPolyart/TPController/Scripts/AnimatorMatcher.cs
-  uploadId: 449048

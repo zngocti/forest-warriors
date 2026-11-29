@@ -1,7 +1,7 @@
 fileFormatVersion: 2
 guid: 2e216e883746e944e8892a56834fd6b9
 timeCreated: 1544958682
-licenseType: Store
+licenseType: Free
 TextureImporter:
   fileIDToRecycleName: {}
   serializedVersion: 4
@@ -74,10 +74,3 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 135722
-  packageName: Modular Animal Knight Polyart
-  packageVersion: 1.4
-  assetPath: Assets/ModularAnimalKnightsPolyart/Textures/StandardShader/StandardAlbedo.png
-  uploadId: 449048

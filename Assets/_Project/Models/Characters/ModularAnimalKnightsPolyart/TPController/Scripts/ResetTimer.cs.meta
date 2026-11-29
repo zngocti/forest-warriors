@@ -1,7 +1,7 @@
 fileFormatVersion: 2
 guid: ba38118b975bdfe4187807d3dc49c59c
 timeCreated: 1547524954
-licenseType: Store
+licenseType: Free
 MonoImporter:
   serializedVersion: 2
   defaultReferences: []
@@ -10,10 +10,3 @@ MonoImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 135722
-  packageName: Modular Animal Knight Polyart
-  packageVersion: 1.4
-  assetPath: Assets/ModularAnimalKnightsPolyart/TPController/Scripts/ResetTimer.cs
-  uploadId: 449048

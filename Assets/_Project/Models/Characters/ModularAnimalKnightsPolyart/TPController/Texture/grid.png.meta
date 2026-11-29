@@ -1,7 +1,7 @@
 fileFormatVersion: 2
 guid: 4f3a040b77be6fd44b1115c387c8de16
 timeCreated: 1546305698
-licenseType: Store
+licenseType: Free
 TextureImporter:
   fileIDToRecycleName: {}
   serializedVersion: 4
@@ -74,10 +74,3 @@ TextureImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 135722
-  packageName: Modular Animal Knight Polyart
-  packageVersion: 1.4
-  assetPath: Assets/ModularAnimalKnightsPolyart/TPController/Texture/grid.png
-  uploadId: 449048

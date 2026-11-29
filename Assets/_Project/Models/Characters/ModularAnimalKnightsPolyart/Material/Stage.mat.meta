@@ -1,15 +1,8 @@
 fileFormatVersion: 2
-guid: 9e6767c9eb02ae640be18be7633ff67b
-timeCreated: 1544935344
-licenseType: Store
+guid: 76de7fe0d4609694dac330bb3ef77a6b
 NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 135722
-  packageName: Modular Animal Knight Polyart
-  packageVersion: 1.4
-  assetPath: Assets/ModularAnimalKnightsPolyart/Material/Stage.mat
-  uploadId: 449048
