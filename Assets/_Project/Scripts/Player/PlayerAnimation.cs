@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class PlayerAnimation : MonoBehaviour
 {
-    static public readonly int ParameterSpeed = Animator.StringToHash("PSpeed");
+    static public readonly int ParameterMoveX = Animator.StringToHash("PMoveX");
+    static public readonly int ParameterMoveZ = Animator.StringToHash("PMoveZ");
     static public readonly int ParameterDash = Animator.StringToHash("PDash");
     static public readonly int ParameterJump = Animator.StringToHash("PJump");
     static public readonly int ParameterAttack = Animator.StringToHash("PAttack");
@@ -12,10 +13,13 @@ public class PlayerAnimation : MonoBehaviour
     static public readonly int StateHurt = Animator.StringToHash("Hurt");
 
     [SerializeField] Animator _animator;
+    [Min(0)]
+    [SerializeField] float _damping = 0.1f; // For smoother animation transition, higher numbers will make it feel slower
 
-    public void UpdateSpeed(float speed)
+    public void UpdateMoveDirection(Vector3 direction)
     {
-        _animator.SetFloat(ParameterSpeed, speed);
+        _animator.SetFloat(ParameterMoveX, direction.x, _damping, Time.deltaTime);
+        _animator.SetFloat(ParameterMoveZ, direction.z, _damping, Time.deltaTime);
     }
 
     public void StartDash()
@@ -23,9 +27,9 @@ public class PlayerAnimation : MonoBehaviour
         _animator.SetTrigger(ParameterDash);
     }
 
-    public void StartJump()
+    public void JumpPhase(int phase)
     {
-        _animator.SetTrigger(ParameterJump);
+        _animator.SetInteger(ParameterJump, phase);
     }
 
     public void StartAttack()

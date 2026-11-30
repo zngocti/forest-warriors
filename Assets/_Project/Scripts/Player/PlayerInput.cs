@@ -44,6 +44,7 @@ public class PlayerInput : MonoBehaviour
         InteractPressed = false;
     }
 
+    // Returns the direction vector from the pos (the character) to the mouse
     public Vector3 GetFaceDirRelativeTo(Vector3 pos)
     {
         if (!_usingMouse)
@@ -62,6 +63,24 @@ public class PlayerInput : MonoBehaviour
         }
 
         return FaceDir;
+    }
+
+    // Returns the direction vector considering the current rotation
+    // If the player looks to the right and moves to the left this function will return backwards
+    public Vector3 GetMoveDirRelativeTo(Transform target)
+    {
+        Vector3 localDir = target.InverseTransformDirection(MoveDir);
+
+        if (localDir.sqrMagnitude > 0.0001f)
+        {
+            localDir = Vector3.ClampMagnitude(localDir, 1f);
+        }
+        else
+        {
+            localDir = Vector3.zero;
+        }
+
+        return localDir;
     }
 
     public void OnMove(InputAction.CallbackContext context)

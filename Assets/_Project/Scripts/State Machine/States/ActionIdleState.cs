@@ -21,7 +21,7 @@ public class ActionIdleState : IState
 
         _context.Movement.Move(_context.Input.MoveDir, SpeedMode.Multiply, SpeedMode.Replace);
         _context.Movement.FaceTo(_context.Input.GetFaceDirRelativeTo(_context.transform.position));
-        _context.Animation.UpdateSpeed(_context.Input.MoveDir.magnitude);
+        _context.Animation.UpdateMoveDirection(_context.Input.GetMoveDirRelativeTo(_context.transform));
     }
 
     bool CheckStateChangeInput()

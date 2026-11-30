@@ -25,7 +25,7 @@ public class JumpState : IState
         _verticalVelocity = (2.0f * _data.JumpHeight) / _data.UpDuration;
         _customGravityUp = (-2.0f * _data.JumpHeight) / (_data.UpDuration * _data.UpDuration);
         _customGraityDown = (-2.0f * _data.JumpHeight) / (_data.DownDuration * _data.DownDuration);
-        _context.Animation.StartJump();
+        _context.Animation.JumpPhase(1);
     }
 
     public void Tick(float dt)
@@ -45,10 +45,12 @@ public class JumpState : IState
         }
         else if (_timer <= _data.UpDuration + _data.PeakDuration)
         {
+            _context.Animation.JumpPhase(2);
             _verticalVelocity = 0;
         }
         else if (_timer <= _data.UpDuration + _data.PeakDuration + _data.DownDuration)
         {
+            _context.Animation.JumpPhase(3);
             _verticalVelocity += _customGraityDown * Time.deltaTime;
         }
         
@@ -65,5 +67,8 @@ public class JumpState : IState
         }
     }
 
-    public void Exit() { }
+    public void Exit()
+    {
+        _context.Animation.JumpPhase(0);
+    }
 }
