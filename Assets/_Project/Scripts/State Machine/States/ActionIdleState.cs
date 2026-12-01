@@ -9,7 +9,11 @@ public class ActionIdleState : IState
         _context = context;
     }
 
-    public void Enter() { }
+    public void Enter()
+    {
+        _context.Animation.StartIdle();
+    }
+
     public void Exit() { }
 
     public void Tick(float dt)

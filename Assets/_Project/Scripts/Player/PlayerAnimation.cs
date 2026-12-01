@@ -9,6 +9,7 @@ public class PlayerAnimation : MonoBehaviour
     static public readonly int ParameterAttack = Animator.StringToHash("PAttack");
     static public readonly int ParameterHurt = Animator.StringToHash("PHurt");
     static public readonly int ParameterDie = Animator.StringToHash("PDie");
+    static public readonly int ParameterIdle = Animator.StringToHash("PIdle");
     static public readonly int StateAttack = Animator.StringToHash("Attack");
     static public readonly int StateHurt = Animator.StringToHash("Hurt");
 
@@ -20,6 +21,11 @@ public class PlayerAnimation : MonoBehaviour
     {
         _animator.SetFloat(ParameterMoveX, direction.x, _damping, Time.deltaTime);
         _animator.SetFloat(ParameterMoveZ, direction.z, _damping, Time.deltaTime);
+    }
+
+    public void StartIdle()
+    {
+        _animator.SetTrigger(ParameterIdle);        
     }
 
     public void StartDash()
