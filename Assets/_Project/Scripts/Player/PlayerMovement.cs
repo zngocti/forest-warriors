@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public enum SpeedMode
@@ -11,13 +12,14 @@ public enum SpeedMode
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] CharacterController _controller;
+    [SerializeField] GroundDetector _groundDetector;
     [SerializeField] float _moveSpeed = 6f;
     [SerializeField] float _rotationSpeed = 15f;
     [SerializeField] float _gravity = -15f;
     Camera _mainCamera;
     public Vector3 FacingDir { get => transform.forward; }
     public float Gravity { get => _gravity; }
-    public bool OnFloor { get => false; }
+    public bool OnFloor { get => _controller.isGrounded && _groundDetector.IsStandingOnSurface(_controller.center, _controller.radius, _controller.height); }
 
     void Awake()
     {

@@ -54,13 +54,6 @@ public class JumpState : IState
             _verticalVelocity += _customGraityDown * Time.deltaTime;
         }
         
-        //just for testing
-        if (_timer > _data.UpDuration + _data.PeakDuration + _data.DownDuration)
-        {
-            _context.FSM.Change(_context.States.ActionIdle);            
-        }
-
-        //this one is the real
         if (_timer > _data.UpDuration + _data.PeakDuration && _context.Movement.OnFloor)
         {
             _context.FSM.Change(_context.States.ActionIdle);            
