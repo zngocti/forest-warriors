@@ -11,18 +11,21 @@ public class AttackState : IState
 
     public void Enter()
     {
-        _context.Animation.StartAttack();
+        _context.Animation.StartRandomAttack();
     }
 
     public void Tick(float dt)
     {
         float normalizedTime;
 
-        if (_context.Animation.GetNormalizedTime(PlayerAnimation.StateAttack, out normalizedTime) && normalizedTime >= 1.0f)
+        if (_context.Animation.GetNormalizedTimeFromTag(PlayerAnimation.TagAttack, out normalizedTime) && normalizedTime >= 1.0f)
         {
             _context.FSM.Change(_context.States.ActionIdle);
         }
     }
 
-    public void Exit() { } 
+    public void Exit()
+    {
+        _context.Animation.SetAttack(0);
+    } 
 }

@@ -10,8 +10,10 @@ public class PlayerAnimation : MonoBehaviour
     static public readonly int ParameterHurt = Animator.StringToHash("PHurt");
     static public readonly int ParameterDie = Animator.StringToHash("PDie");
     static public readonly int ParameterIdle = Animator.StringToHash("PIdle");
-    static public readonly int StateAttack = Animator.StringToHash("Attack");
+    static public readonly int TagAttack = Animator.StringToHash("Attack");
     static public readonly int StateHurt = Animator.StringToHash("Hurt");
+
+    static public readonly int AttackVariety = 3;
 
     [SerializeField] Animator _animator;
     [Min(0)]
@@ -38,9 +40,15 @@ public class PlayerAnimation : MonoBehaviour
         _animator.SetInteger(ParameterJump, phase);
     }
 
-    public void StartAttack()
+    public void StartRandomAttack()
     {
-        _animator.SetTrigger(ParameterAttack);
+        int num = Random.Range(1, AttackVariety + 1);
+        _animator.SetInteger(ParameterAttack, num);        
+    }
+
+    public void SetAttack(int attackNumber)
+    {
+        _animator.SetInteger(ParameterAttack, attackNumber);
     }
 
     public void StartHurt()
@@ -51,6 +59,20 @@ public class PlayerAnimation : MonoBehaviour
     public void StartDie()
     {
         _animator.SetTrigger(ParameterDie);
+    }
+
+    public bool GetNormalizedTimeFromTag(int tagHash, out float normalizedTime)
+    {
+        AnimatorStateInfo stateInfo = _animator.GetCurrentAnimatorStateInfo(0);
+
+        if (stateInfo.tagHash == tagHash)
+        {
+            normalizedTime = stateInfo.normalizedTime;
+            return true;   
+        }
+
+        normalizedTime = -1;
+        return false;        
     }
 
     public bool GetNormalizedTime(int stateHash, out float normalizedTime)
