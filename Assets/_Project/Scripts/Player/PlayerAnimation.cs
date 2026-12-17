@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerAnimation : MonoBehaviour
@@ -13,11 +15,31 @@ public class PlayerAnimation : MonoBehaviour
     static public readonly int TagAttack = Animator.StringToHash("Attack");
     static public readonly int StateHurt = Animator.StringToHash("Hurt");
 
-    static public readonly int AttackVariety = 3;
-
     [SerializeField] Animator _animator;
     [Min(0)]
     [SerializeField] float _damping = 0.1f; // For smoother animation transition, higher numbers will make it feel slower
+    [Min(0)]
+    [SerializeField] int _attackVariety = 3; // How many attack animations you have
+
+    List<int> _attackSequence = new List<int>();
+    int _currentAttack = 0;
+
+    public void Awake()
+    {
+        CreateAttackSequence();
+        _attackSequence.Shuffle();
+    }
+
+    public void CreateAttackSequence()
+    {
+        _attackSequence.Clear();
+
+        for (int i = 0; i < _attackVariety; i++)
+        {
+            _attackSequence.Add(i + 1);
+            _attackSequence.Add(i + 1);
+        }
+    }
 
     public void UpdateMoveDirection(Vector3 direction)
     {
@@ -42,8 +64,14 @@ public class PlayerAnimation : MonoBehaviour
 
     public void StartRandomAttack()
     {
-        int num = Random.Range(1, AttackVariety + 1);
-        _animator.SetInteger(ParameterAttack, num);        
+        _animator.SetInteger(ParameterAttack, _attackSequence[_currentAttack]);
+        _currentAttack++;
+
+        if (_currentAttack >= _attackSequence.Count)
+        {
+            _currentAttack = 0;
+            _attackSequence.Shuffle();
+        }        
     }
 
     public void SetAttack(int attackNumber)
