@@ -13442,7 +13442,7 @@ MonoBehaviour:
   _walkableLayers:
     serializedVersion: 2
     m_Bits: 1
-  _extraCheckDistance: 0.08
+  _extraCheckDistance: 0.14
   _radiusMargin: 0.05
 --- !u!1001 &282411364
 PrefabInstance:

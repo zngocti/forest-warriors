@@ -3,7 +3,7 @@ using UnityEngine;
 public class GroundDetector : MonoBehaviour
 {
     [SerializeField] private LayerMask _walkableLayers; // Floor, enemies, everything I can step on
-    [SerializeField] private float _extraCheckDistance = 0.08f;
+    [SerializeField] private float _extraCheckDistance = 0.14f;
     [SerializeField] private float _radiusMargin = 0.05f;
 
     public bool IsStandingOnSurface(Vector3 characterCenter, float characterRadius, float characterHeight)
