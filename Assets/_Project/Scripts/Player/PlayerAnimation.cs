@@ -16,6 +16,7 @@ public class PlayerAnimation : MonoBehaviour
     static public readonly int StateHurt = Animator.StringToHash("Hurt");
 
     [SerializeField] Animator _animator;
+    [SerializeField] PlayerAnimationEvents _playerAnimationEvents;
     [Min(0)]
     [SerializeField] float _damping = 0.1f; // For smoother animation transition, higher numbers will make it feel slower
     [Min(0)]
@@ -23,6 +24,8 @@ public class PlayerAnimation : MonoBehaviour
 
     List<int> _attackSequence = new List<int>();
     int _currentAttack = 0;
+
+    public PlayerAnimationEvents Events { get => _playerAnimationEvents; }
 
     public void Awake()
     {
