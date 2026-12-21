@@ -22,7 +22,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float _frontAlignmentThreshold = 0.5f;
     public Vector3 FacingDir { get => transform.forward; }
     public float Gravity { get => _gravity; }
-    public bool OnFloor { get => _controller.isGrounded && _groundDetector.IsStandingOnSurface(_controller.center, _controller.radius, _controller.height); }
+    public bool OnFloor { get => _controller.isGrounded && _groundDetector.IsStandingOnSurface(_controller); }
 
     void OnControllerColliderHit(ControllerColliderHit hit)
     {

@@ -6,12 +6,12 @@ public class GroundDetector : MonoBehaviour
     [SerializeField] private float _extraCheckDistance = 0.14f;
     [SerializeField] private float _radiusMargin = 0.05f;
 
-    public bool IsStandingOnSurface(Vector3 characterCenter, float characterRadius, float characterHeight)
+    public bool IsStandingOnSurface(CharacterController controller)
     {
-        float sphereRadius = Mathf.Max(0.05f, characterRadius - _radiusMargin);
+        float sphereRadius = Mathf.Max(0.05f, controller.radius - _radiusMargin);
 
-        Vector3 worldCenter = transform.TransformPoint(characterCenter);
-        float bottomSphereY = worldCenter.y - (characterHeight * 0.5f) + characterRadius;
+        Vector3 worldCenter = transform.TransformPoint(controller.center);
+        float bottomSphereY = worldCenter.y - (controller.height * 0.5f) + controller.radius;
         Vector3 castOrigin = new Vector3(worldCenter.x, bottomSphereY + 0.02f, worldCenter.z);
 
         float castDistance = _extraCheckDistance + 0.02f;
@@ -26,9 +26,28 @@ public class GroundDetector : MonoBehaviour
             QueryTriggerInteraction.Ignore
         );
 
-        // We also check it's not a vertical wall
-        bool validNormal = hitSurface && hit.normal.y > 0.3f;
+        if (!hitSurface)
+        {
+            return false;
+        }
 
-        return validNormal;
+        // For walls with a slight inclination 
+        float slopeAngle = Vector3.Angle(Vector3.up, hit.normal);
+        if (slopeAngle > controller.slopeLimit)
+        {
+            return false;            
+        }
+
+        // Avoid fake positives with the sphere edge
+        Vector3 footPos = new Vector3(worldCenter.x, worldCenter.y - (controller.height * 0.5f), worldCenter.z);
+        Vector3 flatDelta = hit.point - footPos;
+        flatDelta.y = 0f;
+
+        if (flatDelta.magnitude > sphereRadius * 0.85f)
+        {
+            return false;
+        }
+
+        return true;
     }
 }
