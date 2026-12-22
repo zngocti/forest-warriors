@@ -4,6 +4,7 @@ public class Player : MonoBehaviour
 {
     [SerializeField] PlayerMovement _movement;
     [SerializeField] PlayerAnimation _animation;
+    [SerializeField] PlayerVFX _vfx;
     [SerializeField] PlayerInput _input;
     StateMachine _stateMachine = new StateMachine();
     [SerializeField] PlayerStates _states;
@@ -17,6 +18,7 @@ public class Player : MonoBehaviour
 
     public PlayerMovement Movement { get => _movement; }
     public PlayerAnimation Animation { get => _animation; }
+    public PlayerVFX VFX { get => _vfx; }
     public PlayerInput Input { get => _input; }
     public StateMachine FSM { get => _stateMachine; }
     public PlayerStates States { get => _states; }
