@@ -13418,6 +13418,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   _movement: {fileID: 282066629}
   _animation: {fileID: 282066628}
+  _vfx: {fileID: 282066634}
   _input: {fileID: 991066788}
   _states: {fileID: 282066632}
   Health: 100
