@@ -18,8 +18,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float _moveSpeed = 6f;
     [SerializeField] float _rotationSpeed = 15f;
     [SerializeField] float _gravity = -15f;
-    [Range(0f, 1f)]
-    [SerializeField] float _frontAlignmentThreshold = 0.5f;
     public Vector3 FacingDir { get => transform.forward; }
     public float Gravity { get => _gravity; }
     public bool OnFloor { get => _controller.isGrounded && _groundDetector.IsStandingOnSurface(_controller); }
