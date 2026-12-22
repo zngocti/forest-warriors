@@ -6,9 +6,14 @@ public class JumpState : IState
     readonly JumpData _data;
     float _verticalVelocity = 1;
     float _customGravityUp = 0f;
-    float _customGraityDown = 0f;
+    float _customGravityDown = 0f;
     float _timer;
+    int _jumpPhase = 1;
     Vector3 _direction;
+    float _stuckTimer = 0;
+    float _stuckTimeout = 0.3f;
+    Vector3 _lastPos;
+    float _minMovePerFrame = 0.05f;
 
     public JumpState(Player context, JumpData data)
     {
@@ -24,8 +29,8 @@ public class JumpState : IState
         _direction.Normalize();      
         _verticalVelocity = (2.0f * _data.JumpHeight) / _data.UpDuration;
         _customGravityUp = (-2.0f * _data.JumpHeight) / (_data.UpDuration * _data.UpDuration);
-        _customGraityDown = (-2.0f * _data.JumpHeight) / (_data.DownDuration * _data.DownDuration);
-        _context.Animation.JumpPhase(1);
+        _customGravityDown = (-2.0f * _data.JumpHeight) / (_data.DownDuration * _data.DownDuration);
+        _context.Animation.JumpPhase(_jumpPhase);
     }
 
     public void Tick(float dt)
@@ -39,24 +44,60 @@ public class JumpState : IState
         _context.Movement.Move(direction, SpeedMode.Ignore, SpeedMode.Ignore);
         _timer += dt;
 
+        Vector3 currentPos = _context.Movement.transform.position;
+
         if (_timer <= _data.UpDuration)
         {
             _verticalVelocity += _customGravityUp * Time.deltaTime;
         }
         else if (_timer <= _data.UpDuration + _data.PeakDuration)
         {
-            _context.Animation.JumpPhase(2);
+            if (_jumpPhase < 2)
+            {
+                _jumpPhase++;
+                _context.Animation.JumpPhase(_jumpPhase);
+            }
+
             _verticalVelocity = 0;
         }
         else if (_timer <= _data.UpDuration + _data.PeakDuration + _data.DownDuration)
         {
-            _context.Animation.JumpPhase(3);
-            _verticalVelocity += _customGraityDown * Time.deltaTime;
+            if (_jumpPhase < 3)
+            {
+                _jumpPhase++;
+                _context.Animation.JumpPhase(_jumpPhase);
+                _lastPos = currentPos;
+            }
         }
         
-        if (_timer > _data.UpDuration + _data.PeakDuration && _context.Movement.OnFloor)
+        if (_timer > _data.UpDuration + _data.PeakDuration)
         {
-            _context.FSM.Change(_context.States.ActionIdle);            
+            if (_context.Movement.OnFloor)
+            {
+                _context.FSM.Change(_context.States.ActionIdle);                
+            }
+            else
+            {
+                _verticalVelocity += _customGravityDown * Time.deltaTime;
+
+                float deltaMove = Vector3.Distance(currentPos, _lastPos);
+                _lastPos = currentPos;
+
+                // Stuck timer
+                if (deltaMove < _minMovePerFrame)
+                {
+                    _stuckTimer += Time.deltaTime;
+                    if (_stuckTimer >= _stuckTimeout)
+                    {
+                        _context.FSM.Change(_context.States.ActionIdle); 
+                        return;
+                    }
+                }
+                else
+                {
+                    _stuckTimer = 0f;
+                }
+            }
         }
     }
 
