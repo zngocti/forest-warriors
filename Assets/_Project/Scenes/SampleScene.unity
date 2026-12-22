@@ -13402,7 +13402,7 @@ MonoBehaviour:
   _groundDetector: {fileID: 282066633}
   _moveSpeed: 6
   _rotationSpeed: 15
-  _gravity: -5
+  _gravity: -13
 --- !u!114 &282066630
 MonoBehaviour:
   m_ObjectHideFlags: 0
