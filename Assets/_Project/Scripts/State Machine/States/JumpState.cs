@@ -40,9 +40,21 @@ public class JumpState : IState
         direction.z *= _data.HorizontalSpeed;
         direction.y = _verticalVelocity;
 
+        Vector3 beforeMovement = _context.Movement.transform.position;
+
         _context.Movement.FaceTo(_direction);
         _context.Movement.Move(direction, SpeedMode.Ignore, SpeedMode.Ignore);
         _timer += dt;
+
+        // Remove lateral movement
+        Vector3 delta = _context.Movement.transform.position - beforeMovement;
+        delta.y = 0f;
+        Vector3 lateral = delta - _direction * Vector3.Dot(delta, _direction);
+
+        if (lateral.sqrMagnitude > 1e-6f)
+        {
+            _context.Movement.Move(-lateral, SpeedMode.Ignore, SpeedMode.Ignore, true);            
+        }
 
         Vector3 currentPos = _context.Movement.transform.position;
 
