@@ -15,6 +15,7 @@ public class ActionIdleState : IState
 
     public void Enter()
     {
+        _context.VFX.TurnOnWalkingParticles();
         _context.Animation.StartIdle();
     }
 
@@ -29,19 +30,19 @@ public class ActionIdleState : IState
 
         bool onFloorThisFrame = _context.Movement.ControllerIsGrounded;
 
-        if (!onFloorThisFrame && !_onFloorLast)
+        if (!onFloorThisFrame && !_onFloorLast && _onFloor)
         {
             _falllingTimer += Time.deltaTime;
 
             if (_falllingTimer >= _fallingTimeout)
             {
-                //turn off walking particles
+                _context.VFX.TurnOffWalkingParticles();
                 _onFloor = false;
             }
         }
-        else if (onFloorThisFrame && !_onFloorLast)
+        else if (onFloorThisFrame && !_onFloorLast && !_onFloor)
         {
-            //turn on walking particles
+            _context.VFX.TurnOnWalkingParticles();
             _onFloor = true;
             _falllingTimer = 0;
         }
