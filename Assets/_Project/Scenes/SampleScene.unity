@@ -13263,6 +13263,7 @@ GameObject:
   - component: {fileID: 282066629}
   - component: {fileID: 282066628}
   - component: {fileID: 282066633}
+  - component: {fileID: 282066634}
   m_Layer: 7
   m_Name: Cylinder
   m_TagString: Untagged
@@ -13451,6 +13452,19 @@ MonoBehaviour:
     m_Bits: 1
   _extraCheckDistance: 0.14
   _radiusMargin: 0.05
+--- !u!114 &282066634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 282066622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c2494f08425ec540bed6ec7803d6e21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerVFX
+  _walkingParticles: {fileID: 303411515}
 --- !u!1001 &282411364
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14643,7 +14657,7 @@ GameObject:
   - component: {fileID: 303411515}
   - component: {fileID: 303411514}
   m_Layer: 0
-  m_Name: Particle System
+  m_Name: Particle System Walking
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
