@@ -3,6 +3,10 @@ using UnityEngine;
 public class ActionIdleState : IState
 {
     readonly Player _context;
+    bool _onFloor = true;
+    bool _onFloorLast = true;
+    float _falllingTimer = 0;
+    float _fallingTimeout = 0.3f;
 
     public ActionIdleState(Player context)
     {
@@ -23,9 +27,38 @@ public class ActionIdleState : IState
             return;
         }
 
-        _context.Movement.Move(_context.Input.MoveDir, SpeedMode.Multiply, SpeedMode.Replace);
+        bool onFloorThisFrame = _context.Movement.ControllerIsGrounded;
+
+        if (!onFloorThisFrame && !_onFloorLast)
+        {
+            _falllingTimer += Time.deltaTime;
+
+            if (_falllingTimer >= _fallingTimeout)
+            {
+                //turn off walking particles
+                _onFloor = false;
+            }
+        }
+        else if (onFloorThisFrame && !_onFloorLast)
+        {
+            //turn on walking particles
+            _onFloor = true;
+            _falllingTimer = 0;
+        }
+
+        _onFloorLast = onFloorThisFrame;
+
+        if (_onFloor)
+        {
+            _context.Movement.Move(_context.Input.MoveDir, SpeedMode.Multiply, SpeedMode.Replace);            
+        }
+        else
+        {
+            _context.Movement.Move(Vector3.zero, SpeedMode.Ignore, SpeedMode.Replace);
+        }
+
         _context.Movement.FaceTo(_context.Input.GetFaceDirRelativeTo(_context.transform.position));
-        _context.Animation.UpdateMoveDirection(_context.Input.GetMoveDirRelativeTo(_context.transform));
+        _context.Animation.UpdateMoveDirection(_context.Input.GetMoveDirRelativeTo(_context.Movement.transform));
     }
 
     bool CheckStateChangeInput()

@@ -21,6 +21,7 @@ public class PlayerMovement : MonoBehaviour
     public Vector3 FacingDir { get => transform.forward; }
     public float Gravity { get => _gravity; }
     public bool OnFloor { get => _controller.isGrounded && _groundDetector.IsStandingOnSurface(_controller); }
+    public bool ControllerIsGrounded { get => _controller.isGrounded; }
 
     void OnControllerColliderHit(ControllerColliderHit hit)
     {
