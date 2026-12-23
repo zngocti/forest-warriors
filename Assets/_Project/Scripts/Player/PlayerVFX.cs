@@ -3,6 +3,9 @@ using UnityEngine;
 public class PlayerVFX : MonoBehaviour
 {
     [SerializeField] ParticleSystem _walkingParticles;
+    [SerializeField] ParticleSystem _jumpParticles;
+    [Min(1)]
+    [SerializeField] int _jumpParticlesAmount = 8;
 
     public void TurnOnWalkingParticles()
     {
@@ -12,5 +15,14 @@ public class PlayerVFX : MonoBehaviour
     public void TurnOffWalkingParticles()
     {
         _walkingParticles.Stop();
+    }
+
+    public void PlayJumpParticles()
+    {
+        // First we use play to activate the particlesystme and then the emit
+        // If we don't do this we may have situations where the particle system is not playing
+        // In that case the particles are created, but they are not played resulting in a jump without effects
+        _jumpParticles.Play();
+        _jumpParticles.Emit(_jumpParticlesAmount);
     }
 }
