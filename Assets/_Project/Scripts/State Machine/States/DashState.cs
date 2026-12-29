@@ -15,6 +15,7 @@ public class DashState : IState
 
     public void Enter()
     {
+        _context.VFX.TurnOnDashTrail();
         _context.VFX.TurnOffWalkingParticles();
         _context.Movement.onControllerHitNoWalkable += HandleControllerCollision;
         _timer = 0f;
@@ -37,6 +38,7 @@ public class DashState : IState
 
     public void Exit()
     {
+        _context.VFX.TurnOffDashTrail();
         _context.VFX.TurnOnWalkingParticles();
         _context.Movement.onControllerHitNoWalkable -= HandleControllerCollision;
     }

@@ -1,3 +1,5 @@
+using System;
+using Tiny;
 using UnityEngine;
 
 public class PlayerVFX : MonoBehaviour
@@ -6,6 +8,8 @@ public class PlayerVFX : MonoBehaviour
     [SerializeField] ParticleSystem _jumpParticles;
     [Min(1)]
     [SerializeField] int _jumpParticlesAmount = 8;
+    [SerializeField] Trail _attackTrail;
+    [SerializeField] Trail _dashTrail;
 
     public void TurnOnWalkingParticles()
     {
@@ -24,5 +28,25 @@ public class PlayerVFX : MonoBehaviour
         // In that case the particles are created, but they are not played resulting in a jump without effects
         _jumpParticles.Play();
         _jumpParticles.Emit(_jumpParticlesAmount);
+    }
+
+    public void TurnOnAttackTrail()
+    {
+        _attackTrail.enabled = true;
+    }
+
+    public void TurnOffAttackTrail()
+    {
+        _attackTrail.enabled = false;
+    }
+
+    public void TurnOnDashTrail()
+    {
+        _dashTrail.enabled = true;
+    }
+
+    public void TurnOffDashTrail()
+    {
+        _dashTrail.enabled = false;
     }
 }

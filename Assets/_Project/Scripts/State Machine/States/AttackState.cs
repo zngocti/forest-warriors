@@ -15,6 +15,7 @@ public class AttackState : IState
     {
         _context.Animation.Events.onRecoverInputAfterAttack += RecoverInput;
         _context.Animation.StartRandomAttack();
+        _context.VFX.TurnOnAttackTrail();
     }
 
     public void Tick(float dt)
@@ -36,6 +37,7 @@ public class AttackState : IState
     {
         _context.Animation.Events.onRecoverInputAfterAttack -= RecoverInput;
         _context.Animation.SetAttack(0);
+        _context.VFX.TurnOffAttackTrail();
     }
 
     void RecoverInput()
