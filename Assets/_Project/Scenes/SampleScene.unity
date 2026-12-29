@@ -718,6 +718,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d71fb8fdd7564124591ae9173367da6e, type: 3}
+--- !u!4 &14663940 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4643262600857222, guid: 89a23f38455e65a47a62fff48413248a, type: 3}
+  m_PrefabInstance: {fileID: 1124376877}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &15712343 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1519188697402770169, guid: a90bc75212a7dce42b961e277b470f8e, type: 3}
@@ -13469,6 +13474,8 @@ MonoBehaviour:
   _walkingParticles: {fileID: 303411515}
   _jumpParticles: {fileID: 1528182444}
   _jumpParticlesAmount: 8
+  _attackTrail: {fileID: 1633813290}
+  _dashTrail: {fileID: 742740612}
 --- !u!1001 &282411364
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22311,6 +22318,11 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8139340816169473430, guid: a0adec37576c4c941857686854a52dd0, type: 3}
   m_PrefabInstance: {fileID: 534800629}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &356611668 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4982423947553702, guid: 89a23f38455e65a47a62fff48413248a, type: 3}
+  m_PrefabInstance: {fileID: 1124376877}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &356667501 stripped
 Transform:
@@ -39157,6 +39169,68 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c76dac5aff5973948b558bf1b998302b, type: 3}
+--- !u!1 &742740610
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 742740611}
+  - component: {fileID: 742740612}
+  m_Layer: 7
+  m_Name: Trail Effect Dash
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &742740611
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742740610}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.55027527, y: -0.44406885, z: 0.55027527, w: 0.44406885}
+  m_LocalPosition: {x: -0.381, y: -0.192, z: 0}
+  m_LocalScale: {x: 0.66666657, y: 0.6666665, z: 0.66666657}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 14663940}
+  m_LocalEulerAnglesHint: {x: 102.19299, y: -90, z: 0}
+--- !u!114 &742740612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742740610}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bff4f5a8991d7fa47baed5c5ff25979f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tiny.Trail
+  material: {fileID: 2100000, guid: ccb45d313303c9d469720bcbaad947af, type: 2}
+  duration: 0.5
+  corner: 1
+  loop: 0
+  points:
+  - {x: 0.5706894, y: 0.18030047, z: -0.31203297}
+  - {x: -0.038872845, y: -0.02641498, z: -0.42878002}
+  - {x: -0.5596931, y: 0.1050067, z: -0.37648636}
+  - {x: -0.22748083, y: -0.33360702, z: -0.5343328}
+  - {x: -0.17837486, y: -0.5955615, z: -0.485632}
+  - {x: -0.046367772, y: -0.5472743, z: -0.9997706}
+  - {x: 0.42800343, y: -0.501036, z: -0.37890208}
+  - {x: 0.46203044, y: -0.2582421, z: -0.37890208}
+  - {x: 0.5289707, y: 0.1288156, z: -0.3789022}
+  - {x: 0.4853781, y: 0.7371307, z: -0.41544983}
+  - {x: -0.0186151, y: 0.9007429, z: -0.398573}
+  - {x: -0.4214222, y: 0.7213442, z: -0.40976435}
+  - {x: -0.52718496, y: 0.33525458, z: -0.3789063}
 --- !u!1001 &743515661
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -58583,7 +58657,13 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: b63fe347fb2deb1449306a3f705fdde2, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 4643262600857222, guid: 89a23f38455e65a47a62fff48413248a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 742740611}
+    - targetCorrespondingSourceObject: {fileID: 4982423947553702, guid: 89a23f38455e65a47a62fff48413248a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1633813289}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1191105658028026, guid: 89a23f38455e65a47a62fff48413248a, type: 3}
       insertIndex: -1
@@ -78540,7 +78620,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6813416509558619124, guid: 3b7f2c753d435d647a80f1f047a113e3, type: 3}
       propertyPath: m_Name
-      value: msVFX_Stylized Smoke 4
+      value: Particle System Jump
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -83739,6 +83819,57 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e7bcd806d53514149b0036f83ed84409, type: 3}
+--- !u!1 &1633813288
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1633813289}
+  - component: {fileID: 1633813290}
+  m_Layer: 7
+  m_Name: Trail Effect Attack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1633813289
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1633813288}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7071067, y: -0, z: -0, w: 0.7071069}
+  m_LocalPosition: {x: -0.75655466, y: 0.04360677, z: 0.015947402}
+  m_LocalScale: {x: 0.66666645, y: 0.6666663, z: 0.66666645}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 356611668}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1633813290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1633813288}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bff4f5a8991d7fa47baed5c5ff25979f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tiny.Trail
+  material: {fileID: 2100000, guid: ccb45d313303c9d469720bcbaad947af, type: 2}
+  duration: 0.2
+  corner: 1
+  loop: 0
+  points:
+  - {x: 1.1344408, y: 0, z: -0.2696128}
+  - {x: 1.2368791, y: 0, z: 1.4066539}
 --- !u!1001 &1633839020
 PrefabInstance:
   m_ObjectHideFlags: 0
