@@ -6,7 +6,7 @@ public class GroundDetector : MonoBehaviour
     [SerializeField] private float _extraCheckDistance = 0.14f;
     [SerializeField] private float _radiusMargin = 0.05f;
 
-    public bool IsStandingOnSurface(CharacterController controller)
+    public bool IsStandingOnSurfaceNoSlope(CharacterController controller)
     {
         float sphereRadius = Mathf.Max(0.05f, controller.radius - _radiusMargin);
 

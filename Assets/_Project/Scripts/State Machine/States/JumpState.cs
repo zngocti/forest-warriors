@@ -86,7 +86,7 @@ public class JumpState : IState
         
         if (_timer > _data.UpDuration + _data.PeakDuration)
         {
-            if (_context.Movement.OnFloor)
+            if (_context.Movement.ControllerIsGrounded)
             {
                 _context.FSM.Change(_context.States.ActionIdle);                
             }

@@ -16,7 +16,7 @@ public class DashState : IState
     public void Enter()
     {
         _context.VFX.TurnOffWalkingParticles();
-        _context.Movement.onControllerHit += HandleControllerCollision;
+        _context.Movement.onControllerHitNoWalkable += HandleControllerCollision;
         _timer = 0f;
         Vector3 movingDir = _context.Input.MoveDir.sqrMagnitude > 0.01 ? _context.Input.MoveDir.normalized : _context.Movement.FacingDir;
         _direction = _context.Input.GetFaceDirRelativeTo(_context.transform.position).sqrMagnitude > 0.01f ? movingDir : _context.Movement.FacingDir;
@@ -38,7 +38,7 @@ public class DashState : IState
     public void Exit()
     {
         _context.VFX.TurnOnWalkingParticles();
-        _context.Movement.onControllerHit -= HandleControllerCollision;
+        _context.Movement.onControllerHitNoWalkable -= HandleControllerCollision;
     }
 
     void HandleControllerCollision(ControllerColliderHit hit)

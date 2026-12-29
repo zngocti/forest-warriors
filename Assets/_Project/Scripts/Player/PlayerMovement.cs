@@ -11,7 +11,7 @@ public enum SpeedMode
 
 public class PlayerMovement : MonoBehaviour
 {
-    public event Action<ControllerColliderHit> onControllerHit;
+    public event Action<ControllerColliderHit> onControllerHitNoWalkable;
 
     [SerializeField] CharacterController _controller;
     [SerializeField] GroundDetector _groundDetector;
@@ -20,7 +20,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float _gravity = -15f;
     public Vector3 FacingDir { get => transform.forward; }
     public float Gravity { get => _gravity; }
-    public bool OnFloor { get => _controller.isGrounded && _groundDetector.IsStandingOnSurface(_controller); }
+    public bool OnFloorNoSlope { get => _controller.isGrounded && _groundDetector.IsStandingOnSurfaceNoSlope(_controller); }
     public bool ControllerIsGrounded { get => _controller.isGrounded; }
 
     void OnControllerColliderHit(ControllerColliderHit hit)
@@ -32,7 +32,7 @@ public class PlayerMovement : MonoBehaviour
         // Roof
         if (hit.normal.y < -0.1f) return;
 
-        onControllerHit?.Invoke(hit);
+        onControllerHitNoWalkable?.Invoke(hit);
     }
 
     public void Move(Vector3 movement, SpeedMode playerSpeedMode, SpeedMode gravityMode, bool impulse = false)
